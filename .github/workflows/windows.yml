@@ -16,14 +16,30 @@ jobs:
       - run: python -c "import desktop, tkinter, win32crypt, sounddevice, webrtcvad"
       - run: python -m unittest -v test_online test_relay test_studio
       - run: python -m pip install "pyinstaller>=6,<7"
-      - run: python -m PyInstaller --noconfirm --clean --windowed --onedir --name ZENO-Relay --icon zeno.ico --add-data "zeno.ico:." --add-data "panel.html:." --collect-all pywinauto --collect-all comtypes --collect-all sounddevice --collect-all _sounddevice_data --copy-metadata webrtcvad-wheels main.py
+      - run: python -m PyInstaller --noconfirm --clean --console --hide-console hide-early --onedir --name ZENO-Relay --icon zeno.ico --add-data "zeno.ico:." --add-data "panel.html:." --collect-all pywinauto --collect-all comtypes --collect-all sounddevice --collect-all _sounddevice_data --copy-metadata webrtcvad-wheels main.py
       - run: python checks/licenses.py dist/ZENO-Relay/dependency-licenses
-      - shell: pwsh
+      - name: Copy release documents
+        shell: pwsh
         run: |
-          Copy-Item LICENSE,README.md,docs,NOTICE.md dist/ZENO-Relay/ -Recurse
-          $proc = Start-Process dist/ZENO-Relay/ZENO-Relay.exe -PassThru -ArgumentList '--self-check' -Wait
-          if ($proc.ExitCode -ne 0) { throw "App self-check failed" }
-        timeout-minutes: 2
+          Copy-Item -LiteralPath LICENSE,README.md,docs,NOTICE.md -Destination dist/ZENO-Relay/ -Recurse -Force
+      - name: Check packaged ZENO without a desktop session
+        timeout-minutes: 4
+        shell: python
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          folder = Path("dist/ZENO-Relay").resolve()
+          exe = folder / "ZENO-Relay.exe"
+          print("Starting", exe, "--self-check", flush=True)
+          env = dict(os.environ, PYTHONIOENCODING="utf-8")
+          try:
+              result = subprocess.run([str(exe), "--self-check"], cwd=folder,
+                  env=env, stdin=subprocess.DEVNULL, timeout=150)
+          except subprocess.TimeoutExpired:
+              sys.exit("ZENO startup stalled for 150 seconds. Review the last startup message.")
+          if result.returncode:
+              sys.exit(f"ZENO self-check failed with exit code {result.returncode}")
+          print("Packaged app self-check passed")
       - uses: actions/upload-artifact@v4
         with:
           name: ZENO-Relay-Windows-x64
