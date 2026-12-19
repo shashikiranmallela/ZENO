@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENO Relay — Open-source voice control for Windows 11</title>
+<meta name="description" content="Control your Windows desktop by voice or text. Explore ZENO Relay, an independent open-source Skydive alternative with browser control, screen questions and multilingual commands.">
+<link rel="canonical" href="https://shashikiranmallela.github.io/ZENO/">
+<meta property="og:title" content="ZENO — Control Windows with your voice">
+<meta property="og:description" content="Try an interactive command walkthrough and download the Windows 11 beta.">
+<meta property="og:url" content="https://shashikiranmallela.github.io/ZENO/">
+<meta name="theme-color" content="#071314">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZENO Relay","operatingSystem":"Windows 11 x64","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0-beta.1","author":{"@type":"Person","name":"Mallela Shashi Kiran"},"downloadUrl":"https://github.com/shashikiranmallela/ZENO/releases/download/v1.0.0-beta.1/ZENO-Relay-Windows-x64.zip"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071314;color:#f4faf9;font:17px/1.55 "Segoe UI",Arial,sans-serif;--m:#79f9d9;--line:#294042;--sub:#afc4c4}
+main,nav,footer{width:min(1160px,90%);margin:auto}a{color:var(--m);text-underline-offset:4px}nav,footer,.row,.brand{display:flex;align-items:center;gap:24px}nav,footer{justify-content:space-between;padding:24px 0;font-size:15px}nav{border-bottom:1px solid var(--line)}nav a,.btn{text-decoration:none;color:inherit}nav a:hover,footer a:hover{color:white;text-decoration:underline}.brand{gap:10px;font-weight:750;font-size:21px;letter-spacing:4px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center;padding:clamp(64px,8vw,122px) 0}.tag,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.5px;color:var(--m);text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.055em;line-height:1.03}h1{font-size:clamp(54px,6.2vw,89px);margin:22px 0}h1 span{color:var(--m)}p,footer{color:var(--sub)}.lead{max-width:460px;font-size:19px}.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:11px;border:none;border-radius:12px;color:#072021;background:var(--m);font:650 16px "Segoe UI",sans-serif;padding:17px 22px;cursor:pointer}.btn{margin:30px 0 12px}.btn:hover,button:hover{background:white;color:#071314}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffce73;outline-offset:4px}.meta{font-size:14px}
+.demo{position:relative;isolation:isolate;border-radius:28px;background:radial-gradient(ellipse at 50% 32%,#114c49,transparent 66%),#0d2124;padding:26px;border:1px solid #345453;box-shadow:0 30px 100px #0005;overflow:hidden}.demo:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#87d8ce30 1px,transparent 1.3px) 0 0/16px 16px;mask-image:linear-gradient(black,transparent 80%)}.between{justify-content:space-between}.demo small{color:#c0dad6}.wave{display:block;width:100%;height:170px;overflow:visible;filter:drop-shadow(0 0 10px #5fffda61)}.sample{background:#061415e6;padding:22px;border:1px solid #3c6060;border-radius:18px;min-height:175px}.sample h3{font-size:clamp(21px,2vw,28px);letter-spacing:-.03em;line-height:1.2;margin:6px 0 12px}.demo .row:last-child{margin-top:20px;gap:10px}button{padding:12px 16px;font-size:14px}button:first-child{background:transparent;color:white;border:1px solid #52716e}button:disabled{opacity:.45;cursor:default}
+section:not(.hero){padding:64px 0;border-top:1px solid var(--line)}h2{font-size:clamp(34px,4vw,54px);margin:12px 0 32px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}article{border-left:2px solid #316b64;padding-left:20px}h3{font-size:22px;margin-bottom:10px}details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:12px;max-width:840px}footer{border-top:1px solid var(--line);flex-wrap:wrap}kbd,code{color:white}kbd{border:1px solid #587470;border-radius:5px;padding:2px 6px}
+@media(max-width:870px){.hero,.grid{grid-template-columns:1fr;gap:42px}main,nav,footer{max-width:640px}.demo{padding:18px}.wave{height:128px}.lead{max-width:none}.row{gap:14px}nav .row a:first-child{display:none}section:not(.hero){padding:44px 0}.hero{padding:50px 0}.tag,small{font-size:11px;letter-spacing:1px}.sample{padding:17px}.brand{letter-spacing:2px}nav{gap:8px;font-size:14px}}
+</style></head>
+<body>
+<nav aria-label="Main"><a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7H26L6 25H28M3 13H12M20 19H29" fill="none" stroke="#79f9d9" stroke-width="4"/></svg>ZENO</a><div class="row"><a href="#demo">Demo</a><a href="#setup">Get started</a><a href="https://github.com/shashikiranmallela/ZENO">GitHub ↗</a></div></nav>
+<main id="top">
+<section class="hero">
+<div><div class="tag">Windows 11 &nbsp; / &nbsp; Open source</div>
+<h1>Your voice.<br><span>Your desktop.</span></h1>
+<p class="lead">Tell ZENO what to do, then keep talking. Switch tabs, move the pointer or ask about the window in front of you.</p>
+<a class="btn" href="https://github.com/shashikiranmallela/ZENO/releases/download/v1.0.0-beta.1/ZENO-Relay-Windows-x64.zip"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg>Download for Windows ↓</a>
+<p class="meta">x64 ZIP · 29.2 MB · <a href="https://github.com/shashikiranmallela/ZENO/releases/tag/v1.0.0-beta.1">Beta 1 release notes</a><br>Requires internet and your own API keys.</p></div>
+<div class="demo" id="demo">
+<div class="row between"><small>Command simulation</small><small id="count">01 / 04</small></div>
+<svg class="wave" viewBox="0 0 480 170" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#659fff"/><stop offset=".55" stop-color="#85ffdb"/><stop offset="1" stop-color="#b5fcc3"/></linearGradient></defs><path id="bars" stroke="url(#g)" stroke-width="4" stroke-linecap="round" d="M10 85H470"/></svg>
+<div class="sample" aria-live="polite" aria-atomic="true"><div class="tag">You say</div><h3 id="phrase">“Open YouTube.”</h3><p id="effect">ZENO opens YouTube in your browser.</p></div>
+<div class="row between"><button id="prev" disabled>← Back</button><button id="next">Next command →</button></div>
+<noscript>This example uses JavaScript. The website never accesses your microphone.</noscript></div></section>
+<section><div class="tag">Inside ZENO Relay</div><h2>Pick up where you left off.</h2>
+<div class="grid"><article><h3>Keep the context</h3><p>Say “Scroll down” and then “A bit more.” ZENO keeps six recent actions or answers to help interpret follow-ups.</p></article>
+<article><h3>Ask about your screen</h3><p>Enable Screen and ask “What does this error mean?” ZENO can share a window image with Gemini for an explanation.</p></article>
+<article><h3>Switch languages</h3><p>Choose Telugu in Dashboard → Voice and try <span lang="te">“కాలిక్యులేటర్ తెరువు”</span> to open Calculator. Recognition varies by language.</p></article></div></section>
+<section id="setup"><div class="tag">Quick start</div><h2>From ZIP to first command.</h2>
+<div class="grid"><article><small>01</small><h3>Extract the ZIP</h3><p>Choose Extract All, keep the files together and open <code>ZENO-Relay.exe</code>. This beta is unsigned. Python is included.</p></article>
+<article><small>02</small><h3>Add your keys</h3><p>In Keys, enter a <a href="https://console.groq.com/keys">Groq key</a> for speech and text. Add a <a href="https://aistudio.google.com/apikey">Gemini key</a> for screen features.</p></article>
+<article><small>03</small><h3>Say “Open Calculator”</h3><p>Choose Assistant and click Listen once. You can also type. Press <kbd>F9</kbd> to mute and cancel pending work.</p></article></div></section>
+<section><h2>Before you start</h2>
+<details open><summary>What leaves my computer?</summary><p>While listening, ZENO sends speech clips to configured providers. Nearby speech can trigger actions. The planner can receive recent context. With Screen enabled, window captures can include overlapping content. Close private windows first. F9 cannot undo actions or recall uploads. This website’s simulation uses no microphone or screen access.</p></details>
+<details><summary>Is ZENO free?</summary><p>The app is MIT-licensed. Cloud providers set their own free quotas and may charge for usage. Check your account limits and <a href="https://github.com/shashikiranmallela/ZENO/blob/main/docs/PROVIDERS.md">provider settings</a>.</p></details>
+<details><summary>Is this a Skydive alternative for Windows?</summary><p>ZENO is an independent project by Mallela Shashi Kiran with no OpenAI affiliation. The beta supports a limited set of desktop actions. Speed and accuracy depend on your apps, connection and providers.</p></details>
+</section></main>
+<footer><span>Built by <a href="https://github.com/shashikiranmallela">Mallela Shashi Kiran</a></span><div class="row"><a href="https://github.com/shashikiranmallela/ZENO/issues/new">Report a bug</a><a href="https://github.com/shashikiranmallela/ZENO/blob/main/LICENSE">MIT license</a></div></footer>
+<script>
+const get=id=>document.getElementById(id);
+const steps=[
+['Open YouTube.','ZENO opens YouTube in your browser.'],
+['Search for Doomsday.','With YouTube active, ZENO searches there for “Doomsday”.'],
+['Play the second video.','Once the results load, ZENO selects the second video.'],
+['Go back.','ZENO returns to the search results in the same tab.']
+];
+let i=0;
+function show(n){
+ i=Math.max(0,Math.min(n,steps.length-1));
+ get('count').textContent='0'+(i+1)+' / 04';
+ get('phrase').textContent='“'+steps[i][0]+'”';
+ get('effect').textContent=steps[i][1];
+ get('prev').disabled=i===0;
+ get('next').textContent=i===3?'Replay ↻':'Next command →';
+ let d='';
+ for(let j=0;j<79;j++){
+ const x=j*6+6, f=Math.sin(j*Math.PI/78);
+ const a=1+f*f*(13+64*Math.pow(Math.cos(j*.135+i),2))*(.25+.75*Math.abs(Math.sin(j*2.31+i*.9)));
+ d+='M'+x+' '+(85-a)+'V'+(85+a);
+ }
+ get('bars').setAttribute('d',d);
+}
+get('prev').onclick=()=>show(i-1);
+get('next').onclick=()=>show((i+1)%4);
+show(0);
+</script></body></html>
