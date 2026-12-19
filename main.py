@@ -1,6 +1,23 @@
 import ctypes,sys
 if sys.platform!='win32':raise SystemExit('Windows 11 required')
 ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+# Use the apartment already selected by the Windows host, if any.
+# Select STA for a fresh Tk thread, before audio or UI modules initialize COM.
+def _com_flags():
+    apartment = ctypes.c_int()
+    qualifier = ctypes.c_int()
+    get_type = ctypes.windll.ole32.CoGetApartmentType
+    hr = get_type(ctypes.byref(apartment), ctypes.byref(qualifier))
+    if hr == 0 and apartment.value == 1:  # APTTYPE_MTA
+        return 0
+    return 2  # COINIT_APARTMENTTHREADED
+
+sys.coinit_flags = _com_flags()
+if '--self-check' in sys.argv:
+    print('ZENO COM mode:', sys.coinit_flags, flush=True)
+import pythoncom
+import comtypes
+import pywinauto
 import tkinter as tk
 from tkinter import ttk
 import time,os,threading,queue,webbrowser,html,secrets,collections
@@ -13,7 +30,9 @@ from intents import browser_request,complex_request
 from desktop import execute,site
 from audioin import listen
 if '--self-check' in sys.argv:
-    import webrtcvad,pywinauto
+    import webrtcvad
+    assert callable(pywinauto.Desktop)
+    assert Path(__file__).with_name("panel.html").is_file()
     assert Path(__file__).with_name('zeno.ico').is_file()
     assert browser_request('open the fifth tab',SITES)==[('tab','5')]
     raise SystemExit(0)
