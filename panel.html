@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ZENO · Session</title>
+<style>
+*{box-sizing:border-box}body{--bg:#101315;--rail:#15191c;--line:#30373b;--ink:#f5f6f7;--muted:#a3afb6;--card:#1b2125;--mint:#81efd0;margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif;display:flex;height:100dvh}
+body.light{--bg:#fafbfa;--rail:#f1f4f3;--line:#d3dcd9;--ink:#1a2123;--muted:#50615d;--card:#fff;--mint:#08785e}
+button,select,input{background:transparent;color:inherit;font:inherit;border:1px solid var(--line);border-radius:11px;padding:9px 15px;cursor:pointer}button:hover,button.active,select,option{background:var(--card)}button:focus-visible{outline:2px solid var(--mint)}
+aside{background:var(--rail);border-right:1px solid var(--line);width:225px;padding:30px 18px;display:flex;flex-direction:column;gap:6px}
+aside strong{letter-spacing:.23em;font-size:19px;padding:0 12px 36px}b,aside strong span,.on{color:var(--mint)}aside button{border-color:transparent;text-align:left;color:var(--muted)}aside button.active{color:var(--ink);border-color:var(--line)}aside button i{display:inline-block;width:32px;font-style:normal}main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:16px 3%;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header span{margin-left:auto;color:var(--muted);font-size:13px}#stop{color:#ff9692;border-color:#824943;background:#361e22}
+section{overflow:auto;flex:1;padding:28px 6%}article{max-width:760px;margin:auto}#home{display:flex;flex-direction:column;justify-content:center;min-height:100%;gap:18px}#home[hidden],[hidden]{display:none!important}
+h1{font-size:clamp(26px,3.4vw,42px);letter-spacing:-.045em;margin:0 0 6px;line-height:1.2}p,small{color:var(--muted)}p{margin:5px 0 15px}#welcome{text-align:center}
+#wave{display:flex;height:70px;gap:6px;align-items:center;justify-content:center;margin-bottom:14px}
+#wave i{display:block;background:var(--mint);border-radius:6px;width:7px;transition:height .14s}
+form,.box{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:21px}form{display:flex;align-items:center;gap:9px;padding:12px;box-shadow:0 12px 48px #0001}
+input{flex:1;min-width:0;border:none;cursor:text}form button{border-radius:50px}form button:last-child{background:#82efcf;color:#112c26;font-size:20px;padding:6px 15px}
+#chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#chips button{font-size:13px;border-radius:30px}
+#feed{max-height:41vh;overflow:auto}.turn{padding:13px 5px;overflow-wrap:anywhere;white-space:pre-wrap}.turn.user{margin-left:12%;padding:13px 20px;background:var(--card);border-radius:18px}.turn small{display:block;font-size:11px;letter-spacing:.08em;margin-bottom:5px}
+.box{margin:16px 0}.box select{width:100%;margin:10px 0}footer{padding:12px 4%;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;gap:14px}#activity .turn{border-bottom:1px solid var(--line)}
+@media(max-width:760px){body{flex-direction:column}aside{flex-direction:row;width:100%;padding:8px;overflow:auto;flex-shrink:0}aside strong,aside button i{display:none}aside button{white-space:nowrap;padding:6px 10px}main{min-height:0}header{gap:5px}header span{display:none}section{padding:14px}form{gap:3px;padding:6px}form button{padding:8px}footer{flex-wrap:wrap}}
+</style>
+<aside><strong><span>◈</span> ZENO</strong><button data-page="home" class="active"><i>⌂</i>Home</button><button data-page="voice"><i>≋</i>Voice</button><button data-page="providers"><i>⌘</i>Connections</button><button data-page="activity"><i>◷</i>Activity</button><div style="flex:1"></div><button id="theme">◐　Theme</button></aside>
+<main><header><select id="mode" aria-label="Interaction mode"><option>Assistant</option><option>Chat only</option></select><button id="screen">Screen off</button><span id="mic">Mic off</span><button id="stop">■ Stop · F9</button></header>
+<section><article id="home"><div id="welcome"><div id="wave"></div><h1>What can I help you do?</h1><p id="intro">Speak naturally or type a request.</p></div>
+<div id="feed"></div><form><input id="request" placeholder="Ask ZENO…" maxlength="800" aria-label="Ask ZENO" autocomplete="off"><button type="button" id="listen">Listen</button><button aria-label="Send">↑</button></form><div id="chips"></div><small id="hint" style="text-align:center"></small></article>
+<article id="voice" hidden><h1>Voice & language</h1><p>Choose the language you speak. Automatic works best when switching between languages.</p><div class="box"><label for="language">Recognition and AI replies</label><select id="language"></select><p id="support"></p><b>Try saying</b><div id="examples"></div></div><p>Listening sends speech clips to configured cloud services. Use the floating window to change microphones. Mute before sharing private information.</p></article>
+<article id="providers" hidden><h1>Connections</h1><p>Configured keys are stored on this PC. A key is checked when used.</p><div id="accounts"></div><button id="keys">Manage keys on desktop ↗</button><p>Opening settings stops listening. Only Gemini receives window images when Screen is enabled. Free plans have quotas.</p></article>
+<article id="activity" hidden><h1>Activity</h1><p>Recent messages from this session. Clearing also stops listening and resets context.</p><button id="clear">Clear session</button><div id="records"></div></article></section>
+<footer><div id="status">Connecting…</div><div id="target"></div></footer></main>
+<script>
+const $=id=>document.getElementById(id), token=location.hash.slice(1)||sessionStorage.zeno;
+sessionStorage.zeno=token;history.replaceState(null,'','/');
+async function api(op,val=''){let r=await fetch('/',{method:'POST',headers:{'X-Zeno':token,'Content-Type':'application/json'},body:JSON.stringify([op,val])});if(!r.ok)throw Error();return r.json()}
+function page(id){document.querySelectorAll('article').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('active',e.dataset.page===id))}
+document.querySelectorAll('[data-page]').forEach(e=>e.onclick=()=>page(e.dataset.page))
+for(let id of ['stop','listen','clear','keys','screen'])$(id).onclick=()=>api(id)
+for(let id of ['mode','language'])$(id).onchange=()=>api(id,$(id).value)
+$('theme').onclick=()=>document.body.classList.toggle('light')
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();let t=$('request').value.trim();if(t){await api('submit',t);$('request').value=''}}
+let previous='',config=''
+function turn([role,time,text]){let e=document.createElement('div'),s=document.createElement('small');e.className='turn '+role;s.textContent=(role=='user'?'YOU':'ZENO')+'   ·   '+time;e.append(s,document.createTextNode(text));return e}
+for(let k of [14,32,52,24,44,29,13]){let e=document.createElement('i');e.dataset.h=k;$('wave').append(e)}
+async function poll(){
+try{let s=await api('state');if(!s.languages)return
+for(let e of $('wave').children)e.style.height=(+e.dataset.h*(1+s.level/180))+'px'
+$('status').textContent=s.status;$('target').textContent=s.target;$('mic').textContent=s.live?'● Listening':'Mic off';$('listen').textContent=s.live?'Mute':'Listen';$('screen').textContent=s.screen?'Screen on':'Screen off';$('screen').classList.toggle('on',s.screen)
+if(!$('language').length)for(let [id,name] of s.languages)$('language').add(new Option(name,id))
+let c=JSON.stringify([s.mode,s.language,s.providers])
+if(config!==c){config=c;$('language').value=s.language;$('mode').value=s.mode
+$('support').textContent=s.support;$('examples').textContent=s.examples.join('  •  ')||'Ask a question in your chosen language.'
+$('accounts').replaceChildren(...s.providers.map(([name,job,active])=>{let box=document.createElement('div');box.className='box';box.textContent=name+'  ·  '+job+'  /  '+(active?'Configured':'No key');return box}))
+let chat=s.mode==='Chat only';$('hint').textContent=chat?'Conversation only · desktop actions disabled':'Voice and desktop control · '+s.label
+$('chips').replaceChildren(...(chat?['Explain machine learning','Make it shorter','Say that in Telugu']:['Open the fifth tab','Open WhatsApp in a new tab',...s.examples.slice(0,1)]).map(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('request').value=t;$('request').focus()};return b}))}
+let key=JSON.stringify(s.history)
+if(key!==previous){previous=key;$('welcome').hidden=!!s.history.length;$('feed').replaceChildren(...s.history.slice(-10).map(turn));$('feed').scrollTop=$('feed').scrollHeight;$('records').replaceChildren(...s.history.slice().reverse().map(turn))}
+}catch{$('status').textContent='Disconnected · reopen Dashboard from ZENO'}finally{setTimeout(poll,document.hidden?2000:450)}}
+poll()
+</script></html>

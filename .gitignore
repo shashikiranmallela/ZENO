@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.bin
+*.log
+credentials*
+dist/
+build/
+*.spec
+*.lnk
+*.zip

@@ -1,0 +1,7 @@
+httpx>=0.28,<1
+sounddevice>=0.5,<1
+webrtcvad-wheels>=2.0.14,<3
+pywin32>=306
+pywinauto==0.6.9
+psutil>=5.9,<9
+Pillow>=10,<13
